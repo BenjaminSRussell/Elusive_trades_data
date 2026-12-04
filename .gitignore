@@ -90,3 +90,6 @@ data/raw/
 data/processed/
 tests/output/
 api_test_report.json
+
+# Rust (rust/ crate)
+target/

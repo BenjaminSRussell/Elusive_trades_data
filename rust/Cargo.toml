@@ -1,0 +1,15 @@
+[package]
+name = "hvac_parts_core"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of the pure part-number matching and filename-sanitizing core of the HVAC parts search system"
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
