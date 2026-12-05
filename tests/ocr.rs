@@ -14,6 +14,10 @@ fn fx(n: &str) -> PathBuf {
         .join("tests/fixtures")
         .join(n)
 }
+/// Tesseract confuses O/0 in this font; compare with O folded to 0.
+fn norm(t: &str) -> String {
+    t.replace(' ', "").to_uppercase().replace('O', "0")
+}
 fn gate(tools: &[&str]) -> bool {
     let ok = tools.iter().all(|t| have(t));
     if !ok {
@@ -32,10 +36,7 @@ fn tesseract_reads_fixture_image() {
         return;
     }
     let t = pdf::ocr_image(&fx("ocr_serial.png"), "eng").unwrap();
-    assert!(
-        t.replace(' ', "").to_uppercase().contains("0131M00008P"),
-        "ocr text: {t:?}"
-    );
+    assert!(norm(&t).contains("0131M00008P"), "ocr text: {t:?}");
 }
 
 #[test]
@@ -45,8 +46,5 @@ fn scanned_pdf_falls_back_to_ocr() {
     }
     let (t, src) = pdf::extract_with_ocr_fallback(&fx("ocr_scan.pdf"), 10, false);
     assert_eq!(src, "ocr", "text: {t:?}");
-    assert!(
-        t.replace(' ', "").to_uppercase().contains("0131M00008P"),
-        "ocr text: {t:?}"
-    );
+    assert!(norm(&t).contains("0131M00008P"), "ocr text: {t:?}");
 }
