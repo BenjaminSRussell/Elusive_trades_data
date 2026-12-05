@@ -33,5 +33,6 @@ path = "src/bin/hvac-gui.rs"
 required-features = ["gui"]
 
 [features]
+default = ["zeroshot"]
 gui = ["dep:eframe"]
 zeroshot = ["dep:candle-core", "dep:candle-nn", "dep:tokenizers"]

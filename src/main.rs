@@ -22,7 +22,9 @@ struct Cli {
 
 #[derive(Clone, Copy, ValueEnum)]
 enum ClassifierArg {
-    /// Zero-shot model unavailable (matches Python without `transformers`)
+    /// bart-large-mnli if the model is found (default, like the original), else unavailable
+    Auto,
+    /// Always fail classification (Python without `transformers`)
     Unavailable,
     /// Offline keyword scorer
     Keyword,
@@ -88,7 +90,7 @@ enum Cmd {
         raw_dir: PathBuf,
         #[arg(long, default_value = "data/processed")]
         out_dir: PathBuf,
-        #[arg(long, value_enum, default_value = "unavailable")]
+        #[arg(long, value_enum, default_value = "auto")]
         classifier: ClassifierArg,
     },
     /// Export match results to Parquet
@@ -192,6 +194,10 @@ fn main() -> Result<()> {
             out_dir,
             classifier,
         } => match classifier {
+            ClassifierArg::Auto => show(
+                &PartEnricher::new(raw_dir, out_dir, hvac_parts::classifier::auto_scorer())?
+                    .enrich_part(&part)?,
+            ),
             ClassifierArg::Unavailable => show(
                 &PartEnricher::new(raw_dir, out_dir, Backend::Unavailable)?.enrich_part(&part)?,
             ),

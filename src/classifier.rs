@@ -67,6 +67,32 @@ impl Scorer for Backend {
     }
 }
 
+impl<T: Scorer + ?Sized> Scorer for Box<T> {
+    fn score(&self, text: &str, labels: &[&str]) -> Result<Vec<(String, f64)>> {
+        (**self).score(text, labels)
+    }
+}
+impl<T: Scorer + ?Sized> Scorer for std::sync::Arc<T> {
+    fn score(&self, text: &str, labels: &[&str]) -> Result<Vec<(String, f64)>> {
+        (**self).score(text, labels)
+    }
+}
+
+/// The original's default: bart-large-mnli when the model is available, otherwise every
+/// classification errors (Python without `transformers`). The model is loaded once per process.
+pub fn auto_scorer() -> std::sync::Arc<dyn Scorer + Send + Sync> {
+    static AUTO: std::sync::OnceLock<std::sync::Arc<dyn Scorer + Send + Sync>> =
+        std::sync::OnceLock::new();
+    AUTO.get_or_init(|| {
+        #[cfg(feature = "zeroshot")]
+        if let Ok(b) = crate::bart::BartZeroShot::from_default_location() {
+            return std::sync::Arc::new(b);
+        }
+        std::sync::Arc::new(Backend::Unavailable)
+    })
+    .clone()
+}
+
 pub struct PartStatusClassifier<S: Scorer = Backend> {
     pub scorer: S,
 }

@@ -21,7 +21,7 @@ compared to the pyarrow-written golden), FTS index search.
 ## Deliberate differences / remaining caveats
 - The GUI's "MOCK DATA" banner scans only top-level payloads (as the Python does), so it never fires for Phase 1 results; ported faithfully.
 - Rust GUI differences: egui widgets instead of Tk; status/progress behaviour matches; PDF-open uses per-hit Open buttons (Ctrl+O line selection has no equivalent in a read-only text view).
-- Default classifier is still `unavailable`; use `--classifier bart` (build with `--features zeroshot`).
+- Default classifier is `auto`, matching the Python original (which used BART zero-shot whenever `transformers` + the model were present): the Rust build tries BART first (feature `zeroshot`, on by default; model via `HVAC_BART_DIR` or the Hugging Face cache) and falls back to the same `unavailable` behaviour Python had without transformers. Force a backend with `--classifier bart|keyword|unavailable`.
 - Matcher skips empty session dirs when choosing the newest session (Python picked the newest even if empty).
 - Enriched output dir uses a sanitized name (Python used the raw normalized part number; path traversal possible).
 - `extract_part_numbers_from_text` returns a sorted list (Python: arbitrary set order).

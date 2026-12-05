@@ -41,6 +41,8 @@ pub struct AppState {
     pub output_dir: PathBuf,
     pub fts_db: PathBuf,
     pub classifier: Backend,
+    /// Use `classifier::auto_scorer()` (BART when available) instead of `classifier`.
+    pub auto_classifier: bool,
     /// Last modal message (title, text) the Tk version showed in a messagebox.
     pub dialog: Option<(String, String)>,
 }
@@ -65,6 +67,7 @@ impl AppState {
                 .map(PathBuf::from)
                 .unwrap_or_else(|_| d.join("parts_index.sqlite")),
             classifier: Backend::Unavailable,
+            auto_classifier: true,
             dialog: None,
         }
     }
@@ -111,9 +114,19 @@ impl AppState {
             o.search_by_model_all_apis(value)?
         };
         let enriched = if self.enrich && self.search_type == SearchType::Part {
-            PartEnricher::new(&self.raw_dir, &self.processed_dir, self.classifier)
+            if self.auto_classifier {
+                PartEnricher::new(
+                    &self.raw_dir,
+                    &self.processed_dir,
+                    crate::classifier::auto_scorer(),
+                )
                 .and_then(|e| e.enrich_part(value))
                 .ok()
+            } else {
+                PartEnricher::new(&self.raw_dir, &self.processed_dir, self.classifier)
+                    .and_then(|e| e.enrich_part(value))
+                    .ok()
+            }
         } else {
             None
         };

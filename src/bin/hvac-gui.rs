@@ -30,6 +30,7 @@ impl GuiApp {
         worker.search_type = self.st.search_type;
         worker.enrich = self.st.enrich;
         worker.classifier = self.st.classifier;
+        worker.auto_classifier = self.st.auto_classifier;
         worker.fts_db = self.st.fts_db.clone();
         let ctx = ctx.clone();
         std::thread::spawn(move || {
@@ -169,8 +170,7 @@ fn main() -> eframe::Result {
         "HVAC Parts Search",
         options,
         Box::new(move |_cc| {
-            let mut st = AppState::new(&data_dir);
-            st.classifier = hvac_parts::classifier::Backend::Keyword;
+            let st = AppState::new(&data_dir);
             Ok(Box::new(GuiApp {
                 st,
                 rx: None,

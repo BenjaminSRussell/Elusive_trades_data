@@ -82,6 +82,7 @@ fn state_machine_validation_clear_save() {
     assert_eq!(st.dialog.take().unwrap().0, "No Results");
 
     st.entry = "  0131M00008P ".into();
+    st.auto_classifier = false;
     st.classifier = hvac_parts::classifier::Backend::Keyword;
     let v = st.begin_search().unwrap();
     assert!(st.searching && st.status == "Searching...");
