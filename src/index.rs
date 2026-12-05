@@ -43,6 +43,12 @@ impl PartsIndex {
         Ok(Self { conn })
     }
 
+    pub fn count_documents(&self) -> Result<i64> {
+        Ok(self
+            .conn
+            .query_row("SELECT COUNT(*) FROM documents", [], |r| r.get(0))?)
+    }
+
     pub fn upsert_document(&self, path: &str, title: Option<&str>) -> Result<i64> {
         let title = title.map(String::from).unwrap_or_else(|| {
             Path::new(path)

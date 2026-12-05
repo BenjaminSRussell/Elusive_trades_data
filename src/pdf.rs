@@ -60,6 +60,20 @@ fn tempdir() -> Result<std::path::PathBuf> {
     Ok(d)
 }
 
+/// OCR a single image with the `tesseract` CLI.
+pub fn ocr_image(img: &Path, lang: &str) -> Result<String> {
+    let o = Command::new("tesseract")
+        .arg(img)
+        .arg("stdout")
+        .arg("-l")
+        .arg(lang)
+        .output();
+    match o {
+        Ok(o) if o.status.success() => Ok(String::from_utf8_lossy(&o.stdout).trim().to_string()),
+        _ => bail!("OCR requires tesseract on PATH"),
+    }
+}
+
 /// Returns `(text, source)` where source is `native`, `ocr` or `empty`.
 /// Injectable extractors make the decision logic testable (as the Python tests mocked it).
 pub fn extract_with_ocr_fallback_with(

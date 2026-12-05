@@ -26,6 +26,8 @@ enum ClassifierArg {
     Unavailable,
     /// Offline keyword scorer
     Keyword,
+    /// bart-large-mnli zero-shot in pure Rust (needs `--features zeroshot` and the model files)
+    Bart,
 }
 
 #[derive(Subcommand)]
@@ -109,6 +111,12 @@ enum Cmd {
         #[arg(long)]
         lua: Option<String>,
     },
+    /// OCR an image with tesseract
+    Ocr {
+        image: PathBuf,
+        #[arg(long, default_value = "eng")]
+        lang: String,
+    },
     /// Extract PDF text (OCR fallback) and store it in the index
     PdfIngest {
         pdf: PathBuf,
@@ -183,13 +191,25 @@ fn main() -> Result<()> {
             raw_dir,
             out_dir,
             classifier,
-        } => {
-            let b = match classifier {
-                ClassifierArg::Unavailable => Backend::Unavailable,
-                ClassifierArg::Keyword => Backend::Keyword,
-            };
-            show(&PartEnricher::new(raw_dir, out_dir, b)?.enrich_part(&part)?)
-        }
+        } => match classifier {
+            ClassifierArg::Unavailable => show(
+                &PartEnricher::new(raw_dir, out_dir, Backend::Unavailable)?.enrich_part(&part)?,
+            ),
+            ClassifierArg::Keyword => {
+                show(&PartEnricher::new(raw_dir, out_dir, Backend::Keyword)?.enrich_part(&part)?)
+            }
+            #[cfg(feature = "zeroshot")]
+            ClassifierArg::Bart => show(
+                &PartEnricher::new(
+                    raw_dir,
+                    out_dir,
+                    hvac_parts::bart::BartZeroShot::from_default_location()?,
+                )?
+                .enrich_part(&part)?,
+            ),
+            #[cfg(not(feature = "zeroshot"))]
+            ClassifierArg::Bart => anyhow::bail!("rebuild with --features zeroshot"),
+        },
         Cmd::Export { processed_dir, out } => {
             let n = export::export_matches(&processed_dir, &out)?;
             println!("wrote {n} rows → {}", out.display());
@@ -241,6 +261,10 @@ fn main() -> Result<()> {
                     r["document"].as_str().unwrap_or("")
                 );
             }
+            Ok(())
+        }
+        Cmd::Ocr { image, lang } => {
+            println!("{}", pdf::ocr_image(&image, &lang)?);
             Ok(())
         }
         Cmd::Fetch { url, timeout, lua } => {

@@ -11,16 +11,19 @@ consolidated file names), orchestrator, matcher, relationship extraction, enrich
 aggregation (with a deterministic fake scorer), part-number extraction, export rows + Parquet (Rust-written file
 compared to the pyarrow-written golden), FTS index search.
 
-## Deliberate differences / NOT verified
-- **Zero-shot model not ported** (bart-large-mnli). Python with `transformers` installed would give real
-  scores; Rust offers `unavailable` (matches Python without it) and a new `keyword` scorer.
-- **Tk GUI (`gui.py`) not ported**; CLI replaces it. Behaviour of GUI-only paths is unverified.
-- Goodman **live** HTTP path is implemented but not exercised (the original URL is a placeholder).
-- OCR path (`pdftoppm` + `tesseract`) logic is unit-tested with injected extractors; not run against real tesseract in CI.
-- Matcher skips empty session dirs when choosing the newest session (Python picked the newest even if empty,
-  hiding earlier results after any later adapter construction).
+## Added after the first review round
+- **Zero-shot classifier**: `src/bart.rs` re-implements bart-large-mnli in pure Rust (candle; feature `zeroshot`).
+  `tests/parity_zeroshot.rs`: 36 (text, label-set) cases vs HuggingFace pipeline goldens; max abs score diff 7.8e-6, same label order. Needs the model (`HVAC_BART_DIR` or HF cache); CI downloads it.
+- **GUI**: `src/app.rs` (state + rendering, headless) with text parity vs the Tk `gui.py` goldens (`tests/gui_state.rs`); `hvac-gui` (egui/eframe, feature `gui`). Local launch screenshot: `parity/gui_screenshot.png`.
+- **Goodman HTTP**: `tests/goodman_http.rs` replays 200/list/404/500/bad-JSON/refused against a local server; goldens from the Python. Live smoke on this PC (`parity/LOCAL_RUN_2.txt`): api.goodmanmfg.com answers 404, which maps to `not_found`.
+- **OCR**: `hvac ocr <image>` (tesseract CLI) and scanned-PDF fallback tested with fixtures in `tests/ocr.rs`; run in CI with tesseract + poppler installed. Not run locally (tesseract is not installed on this PC; installing system software was not done).
+
+## Deliberate differences / remaining caveats
+- The GUI's "MOCK DATA" banner scans only top-level payloads (as the Python does), so it never fires for Phase 1 results; ported faithfully.
+- Rust GUI differences: egui widgets instead of Tk; status/progress behaviour matches; PDF-open uses per-hit Open buttons (Ctrl+O line selection has no equivalent in a read-only text view).
+- Default classifier is still `unavailable`; use `--classifier bart` (build with `--features zeroshot`).
+- Matcher skips empty session dirs when choosing the newest session (Python picked the newest even if empty).
 - Enriched output dir uses a sanitized name (Python used the raw normalized part number; path traversal possible).
 - `extract_part_numbers_from_text` returns a sorted list (Python: arbitrary set order).
-- Parquet: all-null score columns are `Float64` in Rust (pyarrow wrote a null-typed column); empty exports
-  keep the 5-column schema.
-- Original Python suite on pristine `73e40cd`: 121 passed, 3 failed (stale expectations in save/load_response, a GUI formatting test), ~4.5 min. Those 3 expectations were not carried over; the other behaviours are ported in `tests/unit_*.rs` or covered by goldens.
+- Parquet: all-null score columns are `Float64` in Rust (pyarrow wrote a null-typed column).
+- Original Python suite on pristine `73e40cd`: 121 passed, 3 failed (stale expectations); not carried over.

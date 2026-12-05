@@ -1,4 +1,7 @@
 //! HVAC parts search: vendor acquisition, matching/enrichment, parquet export, FTS index.
+pub mod app;
+#[cfg(feature = "zeroshot")]
+pub mod bart;
 pub mod base;
 pub mod classifier;
 pub mod enricher;

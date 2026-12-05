@@ -41,14 +41,19 @@ pub struct VendorApi {
     pub vendor: Vendor,
     pub base: Base,
     pub timeout: u64,
+    /// Live API base URL (default per vendor; `HVAC_<VENDOR>_BASE_URL` overrides).
+    pub base_url: String,
 }
 
 impl VendorApi {
     pub fn new(vendor: Vendor, output_dir: impl AsRef<Path>) -> Result<Self> {
+        let base_url = std::env::var(format!("HVAC_{}_BASE_URL", vendor.name().to_uppercase()))
+            .unwrap_or_else(|_| vendor.base_url().to_string());
         Ok(Self {
             vendor,
             base: Base::new(vendor.name(), output_dir)?,
             timeout: 30,
+            base_url,
         })
     }
 
@@ -63,7 +68,7 @@ impl VendorApi {
             .user_agent("HVAC-Parts-Search/1.0")
             .timeout(std::time::Duration::from_secs(self.timeout))
             .build()?;
-        let url = format!("{}/parts/search", self.vendor.base_url());
+        let url = format!("{}/parts/search", self.base_url);
         let resp = client
             .get(&url)
             .query(&[("partNumber", part_number)])

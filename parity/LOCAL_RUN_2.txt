@@ -1,0 +1,26 @@
+$ ACQUISITION_MODE=live hvac search 0131M00008P --apis goodman
+{
+  "part_number": "0131M00008P",
+  "timestamp": "2026-12-04T21:05:04.783211",
+  "apis_queried": [
+    "goodman"
+  ],
+  "results": {
+    "goodman": {
+      "status": "success",
+      "data": {
+        "api": "goodman",
+        "part_number": "0131M00008P",
+        "status": "not_found",
+        "data": null,
+        "source": "live",
+        "fetched_at": "2026-12-05T02:05:04Z"
+      }
+    }
+  }
+}
+$ hvac enrich ... --classifier bart (real model)
+      "has_replacement": false,
+      "is_deprecated": false
+    "is_deprecated": true,
+    "deprecation_confidence": 0.8316512107849121,
