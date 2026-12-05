@@ -1,0 +1,6 @@
+{"part_number":"0131M00008P","timestamp":"2026-01-01T00:00:00","matches":[
+ {"api":"goodman","data":{"data":{"url":"https://ex/p","score":0.8}}},
+ {"api":"carrier","data":{"link":" https://ex/l ","match_score":"0.5","fetched_at":"2025-12-31T00:00:00Z"}},
+ {"vendor":"ferguson","confidence":true,"href":"https://ex/h"},
+ {"api":"johnstone","data":{"score":"abc","product_url":""}},
+ "not-a-dict"]}

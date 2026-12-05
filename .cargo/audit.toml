@@ -1,0 +1,5 @@
+# quick-xml 0.39.x appears in Cargo.lock only via an optional, feature-gated dependency of
+# polars' object_store (cloud storage). `cargo tree -i quick-xml --target all` prints nothing:
+# it is NOT compiled into hvac. Re-check when polars bumps object_store.
+[advisories]
+ignore = ["RUSTSEC-2026-0194", "RUSTSEC-2026-0195"]

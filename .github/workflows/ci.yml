@@ -1,0 +1,67 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+jobs:
+  fmt-clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "rustfmt, clippy" }
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked
+      - name: Unit + CLI end-to-end tests
+        run: cargo test --locked --test unit_phase1 --test unit_phase23 --test e2e_cli
+  parity:
+    # Rust output vs golden files captured from the original Python (commit 73e40cd).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --test parity_phase1 --test parity_phase2 -- --nocapture
+  e2e-real-run:
+    # The real binary on real inputs, outside the test harness.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked
+      - name: Run pipeline
+        run: |
+          set -euo pipefail
+          export ACQUISITION_MODE=mock VENDOR_RPM=100000
+          mkdir -p /tmp/e2e && cd /tmp/e2e
+          H="$GITHUB_WORKSPACE/target/release/hvac"
+          $H search 0131M00008P | jq -e '.results.goodman.data.status == "found"'
+          $H match 0131M00008P | jq -e '.summary.total_matches >= 1'
+          $H enrich 0131M00008P --classifier keyword | jq -e '.all_text_analyzed | length > 0'
+          $H export | grep -q "wrote"
+          test -s data/processed/matches.parquet
+          echo '[{"part_number":"0131M00008P","description":"Cap","page_ref":12}]' > parts.json
+          $H index ingest --document manual.pdf --parts-json parts.json
+          $H index search 0131M00008P | grep -q "page=12"
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install cargo-audit --locked
+      - run: cargo audit

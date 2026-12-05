@@ -1,0 +1,37 @@
+[
+  {
+    "part": "0131M00008P",
+    "vendor": "goodman",
+    "score": 0.8,
+    "url": "https://ex/p",
+    "fetched_at": "<scrubbed>"
+  },
+  {
+    "part": "0131M00008P",
+    "vendor": "carrier",
+    "score": 0.5,
+    "url": "https://ex/l",
+    "fetched_at": "<scrubbed>"
+  },
+  {
+    "part": "0131M00008P",
+    "vendor": "ferguson",
+    "score": 1.0,
+    "url": "https://ex/h",
+    "fetched_at": "<scrubbed>"
+  },
+  {
+    "part": "0131M00008P",
+    "vendor": "johnstone",
+    "score": null,
+    "url": "",
+    "fetched_at": "<scrubbed>"
+  },
+  {
+    "part": "B1340021",
+    "vendor": "goodman",
+    "score": 0.123456789,
+    "url": "",
+    "fetched_at": "<scrubbed>"
+  }
+]
