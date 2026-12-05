@@ -23,5 +23,4 @@ compared to the pyarrow-written golden), FTS index search.
 - `extract_part_numbers_from_text` returns a sorted list (Python: arbitrary set order).
 - Parquet: all-null score columns are `Float64` in Rust (pyarrow wrote a null-typed column); empty exports
   keep the 5-column schema.
-- Original Python suite: 4 of 124 tests failed on `main` before the port (stale expectations; the suite also took
-  ~11 minutes). Those expectations were not carried over; the remaining behaviours are ported in `tests/unit_*.rs`.
+- Original Python suite on pristine `73e40cd`: 121 passed, 3 failed (stale expectations in save/load_response, a GUI formatting test), ~4.5 min. Those 3 expectations were not carried over; the other behaviours are ported in `tests/unit_*.rs` or covered by goldens.
