@@ -1,0 +1,376 @@
+{
+  "carrier": {
+    "details_0131M00008P.json": {
+      "api": "carrier",
+      "part_id": "0131M00008P",
+      "status": "found",
+      "data": {
+        "part_number": "0131M00008P",
+        "full_description": "Run Capacitor 40+5 MFD 440V Oval",
+        "manufacturer": "Carrier",
+        "category": "Electrical",
+        "subcategory": "Capacitors",
+        "specifications": {
+          "voltage": "440V",
+          "capacitance": "40+5 MFD",
+          "shape": "Oval",
+          "mounting": "Universal"
+        },
+        "applications": [
+          "Air Conditioners",
+          "Heat Pumps"
+        ],
+        "cross_references": [
+          {
+            "manufacturer": "Goodman",
+            "part_number": "0131M00008P"
+          }
+        ]
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "model_ARUF37C14.json": {
+      "api": "carrier",
+      "model_number": "ARUF37C14",
+      "status": "found",
+      "data": {
+        "model": "ARUF37C14",
+        "description": "Furnace",
+        "parts": [
+          {
+            "part_number": "P291-4053RS",
+            "description": "Capacitor",
+            "quantity": 1
+          }
+        ]
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_0131M00008P.json": {
+      "api": "carrier",
+      "part_number": "0131M00008P",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part___x_y.json": {
+      "api": "carrier",
+      "part_number": "../x y",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_NOPE-1.json": {
+      "api": "carrier",
+      "part_number": "NOPE-1",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    }
+  },
+  "ferguson": {
+    "details_0131M00008P.json": {
+      "api": "ferguson",
+      "part_id": "0131M00008P",
+      "status": "found",
+      "data": {
+        "part_number": "0131M00008P",
+        "full_description": "Dual Run Capacitor, 40/5 MFD, 440V, Round",
+        "category": "HVAC Controls & Accessories",
+        "subcategory": "Capacitors",
+        "brand": "Multiple Manufacturers",
+        "specifications": {
+          "voltage": "440V",
+          "capacitance": "40/5 MFD",
+          "tolerance": "+/-6%",
+          "shape": "Round",
+          "mounting": "Universal Bracket"
+        },
+        "documents": [
+          {
+            "type": "spec_sheet",
+            "url": "https://example.com/spec.pdf"
+          },
+          {
+            "type": "installation_guide",
+            "url": "https://example.com/install.pdf"
+          }
+        ],
+        "related_products": [
+          {
+            "part_number": "CAP-45-5-440",
+            "description": "Similar capacitor 45/5 MFD"
+          }
+        ]
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "model_ARUF37C14.json": {
+      "api": "ferguson",
+      "model_number": "ARUF37C14",
+      "status": "found",
+      "data": {
+        "model": "ARUF37C14",
+        "manufacturer": "Goodman",
+        "parts": [
+          {
+            "part_number": "0131M00008P",
+            "description": "Capacitor",
+            "price": 24.99,
+            "in_stock": true
+          }
+        ]
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_0131M00008P.json": {
+      "api": "ferguson",
+      "part_number": "0131M00008P",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part___x_y.json": {
+      "api": "ferguson",
+      "part_number": "../x y",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_NOPE-1.json": {
+      "api": "ferguson",
+      "part_number": "NOPE-1",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    }
+  },
+  "goodman": {
+    "details_0131M00008P.json": {
+      "api": "goodman",
+      "part_id": "0131M00008P",
+      "status": "found",
+      "data": {
+        "part_number": "0131M00008P",
+        "full_description": "Dual Run Capacitor 40+5 MFD 440V",
+        "manufacturer": "Goodman",
+        "category": "Electrical Components",
+        "subcategory": "Capacitors",
+        "specifications": {
+          "voltage": "440V",
+          "type": "Dual Run",
+          "mfd": "40+5",
+          "tolerance": "+/-6%"
+        },
+        "compatibility": [
+          "ARUF37C14",
+          "ARUF49C14",
+          "ASPT47D14"
+        ],
+        "documents": [
+          {
+            "type": "datasheet",
+            "url": "https://example.com/datasheet.pdf"
+          }
+        ],
+        "cross_references": [
+          {
+            "manufacturer": "Carrier",
+            "part_number": "P291-4053RS"
+          }
+        ],
+        "status": "active",
+        "lifecycle": {
+          "introduced": "2015-01-01",
+          "discontinued": null,
+          "replacement": null
+        }
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "model_ARUF37C14.json": {
+      "api": "goodman",
+      "model_number": "ARUF37C14",
+      "status": "found",
+      "data": {
+        "model": "ARUF37C14",
+        "description": "Air Handler",
+        "parts": [
+          {
+            "part_number": "0131M00008P",
+            "description": "Capacitor",
+            "quantity": 1
+          },
+          {
+            "part_number": "B1340021",
+            "description": "Blower Motor",
+            "quantity": 1
+          }
+        ]
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_0131M00008P.json": {
+      "api": "goodman",
+      "part_number": "0131M00008P",
+      "status": "found",
+      "data": {
+        "part_number": "0131M00008P",
+        "description": "Capacitor, Dual Run 40+5 MFD",
+        "manufacturer": "Goodman",
+        "price": 24.99,
+        "in_stock": true,
+        "specifications": {
+          "voltage": "440V",
+          "type": "Dual Run Capacitor",
+          "mfd": "40+5"
+        }
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part___x_y.json": {
+      "api": "goodman",
+      "part_number": "../x y",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_NOPE-1.json": {
+      "api": "goodman",
+      "part_number": "NOPE-1",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "xref_0131M00008P.json": {
+      "api": "goodman",
+      "source_part": "0131M00008P",
+      "cross_references": [
+        {
+          "manufacturer": "Carrier",
+          "part_number": "P291-4053RS",
+          "equivalency": "exact"
+        },
+        {
+          "manufacturer": "Trane",
+          "part_number": "CAP050450440RU",
+          "equivalency": "equivalent"
+        }
+      ],
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    }
+  },
+  "johnstone": {
+    "category_capacitors.json": {
+      "api": "johnstone",
+      "category": "capacitors",
+      "status": "found",
+      "data": {
+        "category_name": "capacitors",
+        "subcategories": [
+          "Run Capacitors",
+          "Start Capacitors",
+          "Dual Capacitors"
+        ],
+        "featured_parts": []
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "details_0131M00008P.json": {
+      "api": "johnstone",
+      "part_id": "0131M00008P",
+      "status": "found",
+      "data": {
+        "part_number": "0131M00008P",
+        "description": "Dual Round Capacitor 40+5 MFD 440V",
+        "category": "Electrical Components",
+        "subcategory": "Capacitors",
+        "multiple_brands": true,
+        "available_brands": [
+          "Goodman",
+          "Carrier",
+          "Mars",
+          "Turbo"
+        ],
+        "specifications": {
+          "voltage": "440V",
+          "capacitance": "40+5 MFD",
+          "shape": "Round",
+          "diameter": "2.5 inches",
+          "height": "5.5 inches"
+        },
+        "technical_data": {
+          "temperature_range": "-40F to 185F",
+          "tolerance": "+/-6%",
+          "mounting": "Stud or Bracket"
+        },
+        "compatible_equipment": [
+          "Air Conditioners",
+          "Heat Pumps",
+          "Condensing Units"
+        ]
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "model_ARUF37C14.json": {
+      "api": "johnstone",
+      "model_number": "ARUF37C14",
+      "status": "found",
+      "data": {
+        "model": "ARUF37C14",
+        "parts_list": [
+          {
+            "part_number": "0131M00008P",
+            "description": "Capacitor",
+            "price": 24.99,
+            "in_stock": true
+          }
+        ]
+      },
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_0131M00008P.json": {
+      "api": "johnstone",
+      "part_number": "0131M00008P",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part___x_y.json": {
+      "api": "johnstone",
+      "part_number": "../x y",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    },
+    "part_NOPE-1.json": {
+      "api": "johnstone",
+      "part_number": "NOPE-1",
+      "status": "not_found",
+      "data": null,
+      "source": "mock",
+      "fetched_at": "<scrubbed>"
+    }
+  }
+}

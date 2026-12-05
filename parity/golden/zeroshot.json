@@ -1,0 +1,350 @@
+[
+ {
+  "text": "This capacitor has been discontinued and is no longer available from the manufacturer.",
+  "set": "dep",
+  "labels": [
+   "phased out",
+   "end of life",
+   "obsolete",
+   "deprecated",
+   "no longer available",
+   "discontinued"
+  ],
+  "scores": [
+   0.9996756911277771,
+   0.9995244741439819,
+   0.9993648529052734,
+   0.999152421951294,
+   0.999137282371521,
+   0.9990110993385315
+  ]
+ },
+ {
+  "text": "This capacitor has been discontinued and is no longer available from the manufacturer.",
+  "set": "rep",
+  "labels": [
+   "superseded by",
+   "replaced by",
+   "alternative",
+   "substitute",
+   "supersedes",
+   "updated to"
+  ],
+  "scores": [
+   0.988008439540863,
+   0.9770289659500122,
+   0.9314100742340088,
+   0.35586515069007874,
+   0.3341580927371979,
+   0.02127394825220108
+  ]
+ },
+ {
+  "text": "This capacitor has been discontinued and is no longer available from the manufacturer.",
+  "set": "cmp",
+  "labels": [
+   "equivalent to",
+   "cross-reference",
+   "compatible with",
+   "interchangeable with",
+   "same as"
+  ],
+  "scores": [
+   0.5172942280769348,
+   0.09337679296731949,
+   0.006674062926322222,
+   0.0013816442806273699,
+   0.0010671844938769937
+  ]
+ },
+ {
+  "text": "Part 0131M00008P has been replaced by part CAP-440-4005. Please order the new part number.",
+  "set": "dep",
+  "labels": [
+   "phased out",
+   "no longer available",
+   "deprecated",
+   "obsolete",
+   "discontinued",
+   "end of life"
+  ],
+  "scores": [
+   0.9935431480407715,
+   0.9899513125419617,
+   0.9594982862472534,
+   0.9451847076416016,
+   0.8956755995750427,
+   0.4732570946216583
+  ]
+ },
+ {
+  "text": "Part 0131M00008P has been replaced by part CAP-440-4005. Please order the new part number.",
+  "set": "rep",
+  "labels": [
+   "superseded by",
+   "replaced by",
+   "updated to",
+   "substitute",
+   "supersedes",
+   "alternative"
+  ],
+  "scores": [
+   0.9991069436073303,
+   0.9983638525009155,
+   0.9955736398696899,
+   0.9847753047943115,
+   0.9838870763778687,
+   0.9480486512184143
+  ]
+ },
+ {
+  "text": "Part 0131M00008P has been replaced by part CAP-440-4005. Please order the new part number.",
+  "set": "cmp",
+  "labels": [
+   "cross-reference",
+   "equivalent to",
+   "compatible with",
+   "interchangeable with",
+   "same as"
+  ],
+  "scores": [
+   0.9554275274276733,
+   0.9339457154273987,
+   0.876079261302948,
+   0.10757444053888321,
+   0.002303662244230509
+  ]
+ },
+ {
+  "text": "This capacitor is equivalent to Carrier P291-4053RS and Trane CAP050450440RU.",
+  "set": "dep",
+  "labels": [
+   "obsolete",
+   "end of life",
+   "phased out",
+   "deprecated",
+   "discontinued",
+   "no longer available"
+  ],
+  "scores": [
+   0.002241962356492877,
+   0.002129567554220557,
+   0.0019467674428597093,
+   0.0005365450633689761,
+   0.00025732730864547193,
+   9.737644722918049e-05
+  ]
+ },
+ {
+  "text": "This capacitor is equivalent to Carrier P291-4053RS and Trane CAP050450440RU.",
+  "set": "rep",
+  "labels": [
+   "updated to",
+   "supersedes",
+   "substitute",
+   "superseded by",
+   "alternative",
+   "replaced by"
+  ],
+  "scores": [
+   0.9721591472625732,
+   0.47674885392189026,
+   0.4581736624240875,
+   0.20983704924583435,
+   0.05156438425183296,
+   0.0029084293637424707
+  ]
+ },
+ {
+  "text": "This capacitor is equivalent to Carrier P291-4053RS and Trane CAP050450440RU.",
+  "set": "cmp",
+  "labels": [
+   "compatible with",
+   "interchangeable with",
+   "same as",
+   "cross-reference",
+   "equivalent to"
+  ],
+  "scores": [
+   0.9989410042762756,
+   0.9985349774360657,
+   0.9978481531143188,
+   0.995018720626831,
+   0.9875415563583374
+  ]
+ },
+ {
+  "text": "Dual Run Capacitor 40+5 MFD 440V",
+  "set": "dep",
+  "labels": [
+   "phased out",
+   "obsolete",
+   "deprecated",
+   "end of life",
+   "no longer available",
+   "discontinued"
+  ],
+  "scores": [
+   0.0067048268392682076,
+   0.001647527446039021,
+   0.0009991831611841917,
+   0.000542612571734935,
+   0.0005154650425538421,
+   0.0003468632057774812
+  ]
+ },
+ {
+  "text": "Dual Run Capacitor 40+5 MFD 440V",
+  "set": "rep",
+  "labels": [
+   "updated to",
+   "alternative",
+   "supersedes",
+   "superseded by",
+   "replaced by",
+   "substitute"
+  ],
+  "scores": [
+   0.9425100088119507,
+   0.8635196089744568,
+   0.7515743970870972,
+   0.478214830160141,
+   0.06690007448196411,
+   0.03511587902903557
+  ]
+ },
+ {
+  "text": "Dual Run Capacitor 40+5 MFD 440V",
+  "set": "cmp",
+  "labels": [
+   "compatible with",
+   "equivalent to",
+   "cross-reference",
+   "interchangeable with",
+   "same as"
+  ],
+  "scores": [
+   0.9920108914375305,
+   0.9419070482254028,
+   0.7176041007041931,
+   0.38717517256736755,
+   0.18552330136299133
+  ]
+ },
+ {
+  "text": "active",
+  "set": "dep",
+  "labels": [
+   "obsolete",
+   "phased out",
+   "no longer available",
+   "end of life",
+   "deprecated",
+   "discontinued"
+  ],
+  "scores": [
+   0.002477736445143819,
+   0.000550113501958549,
+   0.0005420071538537741,
+   0.0004994422779418528,
+   0.0004110567388124764,
+   0.00024271839356515557
+  ]
+ },
+ {
+  "text": "active",
+  "set": "rep",
+  "labels": [
+   "alternative",
+   "updated to",
+   "superseded by",
+   "supersedes",
+   "replaced by",
+   "substitute"
+  ],
+  "scores": [
+   0.9891232848167419,
+   0.9877035021781921,
+   0.9730259776115417,
+   0.9495217800140381,
+   0.8849110007286072,
+   0.5741868019104004
+  ]
+ },
+ {
+  "text": "active",
+  "set": "cmp",
+  "labels": [
+   "compatible with",
+   "equivalent to",
+   "interchangeable with",
+   "cross-reference",
+   "same as"
+  ],
+  "scores": [
+   0.9924131631851196,
+   0.9729297161102295,
+   0.8593605756759644,
+   0.8345870971679688,
+   0.7838563919067383
+  ]
+ },
+ {
+  "text": "Part B1340021 is obsolete. Use replacement part B1340021S instead. This new part is compatible with all previous models.",
+  "set": "dep",
+  "labels": [
+   "deprecated",
+   "phased out",
+   "no longer available",
+   "obsolete",
+   "discontinued",
+   "end of life"
+  ],
+  "scores": [
+   0.9955255389213562,
+   0.9946302771568298,
+   0.9942224621772766,
+   0.9929233193397522,
+   0.9743671417236328,
+   0.9740805625915527
+  ]
+ },
+ {
+  "text": "Part B1340021 is obsolete. Use replacement part B1340021S instead. This new part is compatible with all previous models.",
+  "set": "rep",
+  "labels": [
+   "alternative",
+   "superseded by",
+   "replaced by",
+   "substitute",
+   "updated to",
+   "supersedes"
+  ],
+  "scores": [
+   0.9949260354042053,
+   0.9921026229858398,
+   0.9830158948898315,
+   0.9822639226913452,
+   0.9554424285888672,
+   0.9138789772987366
+  ]
+ },
+ {
+  "text": "Part B1340021 is obsolete. Use replacement part B1340021S instead. This new part is compatible with all previous models.",
+  "set": "cmp",
+  "labels": [
+   "interchangeable with",
+   "compatible with",
+   "equivalent to",
+   "cross-reference",
+   "same as"
+  ],
+  "scores": [
+   0.9941816926002502,
+   0.9708452820777893,
+   0.9228268265724182,
+   0.9133604168891907,
+   0.5674510598182678
+  ]
+ }
+]

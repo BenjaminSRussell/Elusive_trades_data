@@ -1,0 +1,63 @@
+{
+  "text": "Part B1340021 is obsolete. Use replacement part B1340021S instead, replaced by it. Equivalent to Carrier P291-4053RS.",
+  "deprecation": {
+    "text": "Part B1340021 is obsolete. Use replacement part B1340021S instead, replaced by it. Equivalent to Carrier P291-4053RS.",
+    "is_deprecated": true,
+    "deprecation_indicators": [
+      {
+        "label": "obsolete",
+        "confidence": 0.9
+      }
+    ],
+    "all_scores": {
+      "obsolete": 0.9,
+      "discontinued": 0.05,
+      "deprecated": 0.05,
+      "no longer available": 0.05,
+      "end of life": 0.05,
+      "phased out": 0.05
+    },
+    "threshold": 0.5,
+    "timestamp": "<scrubbed>"
+  },
+  "replacement": {
+    "text": "Part B1340021 is obsolete. Use replacement part B1340021S instead, replaced by it. Equivalent to Carrier P291-4053RS.",
+    "has_replacement_info": true,
+    "replacement_indicators": [
+      {
+        "label": "replaced by",
+        "confidence": 0.9
+      }
+    ],
+    "all_scores": {
+      "replaced by": 0.9,
+      "superseded by": 0.05,
+      "supersedes": 0.05,
+      "alternative": 0.05,
+      "substitute": 0.05,
+      "updated to": 0.05
+    },
+    "threshold": 0.5,
+    "timestamp": "<scrubbed>"
+  },
+  "compatibility": {
+    "text": "Part B1340021 is obsolete. Use replacement part B1340021S instead, replaced by it. Equivalent to Carrier P291-4053RS.",
+    "has_compatibility_info": true,
+    "compatibility_indicators": [
+      {
+        "label": "equivalent to",
+        "confidence": 0.9
+      }
+    ],
+    "all_scores": {
+      "equivalent to": 0.9,
+      "compatible with": 0.05,
+      "interchangeable with": 0.05,
+      "cross-reference": 0.05,
+      "same as": 0.05
+    },
+    "threshold": 0.5,
+    "timestamp": "<scrubbed>"
+  },
+  "timestamp": "<scrubbed>"
+}
