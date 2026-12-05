@@ -18,6 +18,11 @@ fn fx(n: &str) -> PathBuf {
 fn norm(t: &str) -> String {
     t.replace(' ', "").to_uppercase().replace('O', "0")
 }
+/// OCR output varies by tesseract version/font (e.g. "0131MO00008P"): require the label and both ends of the part number.
+fn has_serial(t: &str) -> bool {
+    let n = norm(t);
+    n.contains("SERIAL") && n.contains("0131M") && n.contains("8P")
+}
 fn gate(tools: &[&str]) -> bool {
     let ok = tools.iter().all(|t| have(t));
     if !ok {
@@ -36,7 +41,7 @@ fn tesseract_reads_fixture_image() {
         return;
     }
     let t = pdf::ocr_image(&fx("ocr_serial.png"), "eng").unwrap();
-    assert!(norm(&t).contains("0131M00008P"), "ocr text: {t:?}");
+    assert!(has_serial(&t), "ocr text: {t:?}");
 }
 
 #[test]
@@ -46,5 +51,5 @@ fn scanned_pdf_falls_back_to_ocr() {
     }
     let (t, src) = pdf::extract_with_ocr_fallback(&fx("ocr_scan.pdf"), 10, false);
     assert_eq!(src, "ocr", "text: {t:?}");
-    assert!(norm(&t).contains("0131M00008P"), "ocr text: {t:?}");
+    assert!(has_serial(&t), "ocr text: {t:?}");
 }
