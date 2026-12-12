@@ -1,0 +1,54 @@
+[
+  {
+    "in": "0131M00008P",
+    "out": "0131M00008P"
+  },
+  {
+    "in": "../etc/passwd",
+    "out": "etc_passwd"
+  },
+  {
+    "in": "a b\tc\nd",
+    "out": "a_b_c_d"
+  },
+  {
+    "in": "",
+    "out": "UNKNOWN"
+  },
+  {
+    "in": "   ",
+    "out": "UNKNOWN"
+  },
+  {
+    "in": null,
+    "out": "UNKNOWN"
+  },
+  {
+    "in": "...",
+    "out": "UNKNOWN"
+  },
+  {
+    "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "in": "CAP/440\\x..y",
+    "out": "CAP_440_x_y"
+  },
+  {
+    "in": "été café",
+    "out": "t__caf"
+  },
+  {
+    "in": "a--b__c",
+    "out": "a--b__c"
+  },
+  {
+    "in": "_._x_._",
+    "out": "x"
+  },
+  {
+    "in": "P291-4053RS",
+    "out": "P291-4053RS"
+  }
+]

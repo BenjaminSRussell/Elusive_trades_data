@@ -1,0 +1,26 @@
+{
+  "carrier": {
+    "api": "carrier",
+    "part_number": "P291-4053RS",
+    "status": "found",
+    "data": {
+      "part_number": "P291-4053RS",
+      "description": "Run Capacitor 40+5 MFD 440V",
+      "manufacturer": "Carrier",
+      "price": 26.99,
+      "in_stock": true
+    },
+    "source": "mock",
+    "fetched_at": "<scrubbed>",
+    "live_fallback": true
+  },
+  "ferguson_miss": {
+    "api": "ferguson",
+    "part_number": "NOPE",
+    "status": "not_found",
+    "data": null,
+    "source": "mock",
+    "fetched_at": "<scrubbed>",
+    "live_fallback": true
+  }
+}

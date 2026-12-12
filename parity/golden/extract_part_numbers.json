@@ -1,0 +1,28 @@
+[
+  {
+    "text": "Compatible parts include 0131M00008P, P291-4053RS, and CAP050450440RU.",
+    "out": [
+      "0131M00008P",
+      "4053RS",
+      "CAP050450440RU",
+      "P291"
+    ]
+  },
+  {
+    "text": "THE AND FOR WITH ABC123 X1 1A2 B1340021S",
+    "out": [
+      "1A2",
+      "ABC123",
+      "B1340021S",
+      "X1"
+    ]
+  },
+  {
+    "text": "",
+    "out": []
+  },
+  {
+    "text": "lowercase abc123def",
+    "out": []
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "OK": {
+    "part_number": "OK",
+    "description": "Cap",
+    "status": "active",
+    "api": "goodman",
+    "source": "live",
+    "fetched_at": "<scrubbed>"
+  },
+  "NOSTATUS": {
+    "part_number": "NOSTATUS",
+    "description": "d",
+    "api": "goodman",
+    "status": "found",
+    "source": "live",
+    "fetched_at": "<scrubbed>"
+  },
+  "LIST": {
+    "api": "goodman",
+    "part_number": "LIST",
+    "status": "found",
+    "data": [
+      1,
+      2
+    ],
+    "source": "live",
+    "fetched_at": "<scrubbed>"
+  },
+  "MISSING": {
+    "api": "goodman",
+    "part_number": "MISSING",
+    "status": "not_found",
+    "data": null,
+    "source": "live",
+    "fetched_at": "<scrubbed>"
+  },
+  "BOOM": {
+    "api": "goodman",
+    "part_number": "BOOM",
+    "status": "not_found",
+    "error": "<err>",
+    "data": null,
+    "source": "live",
+    "fetched_at": "<scrubbed>"
+  },
+  "BADJSON": {
+    "api": "goodman",
+    "part_number": "BADJSON",
+    "status": "not_found",
+    "error": "<err>",
+    "data": null,
+    "source": "live",
+    "fetched_at": "<scrubbed>"
+  },
+  "DOWN": {
+    "api": "goodman",
+    "part_number": "DOWN",
+    "status": "not_found",
+    "error": "<err>",
+    "data": null,
+    "source": "live",
+    "fetched_at": "<scrubbed>"
+  }
+}

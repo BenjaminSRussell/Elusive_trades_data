@@ -1,0 +1,29 @@
+$ hvac search 0131M00008P
+{
+  "part_number": "0131M00008P",
+  "timestamp": "2026-12-04T20:41:03.080770",
+  "apis_queried": [
+    "goodman",
+    "carrier",
+    "johnstone",
+    "ferguson"
+  ],
+  "results": {
+    "goodman": {
+      "status": "success",
+$ hvac match 0131M00008P
+  "summary": {
+    "total_matches": 4,
+    "apis_with_data": [
+      "carrier",
+      "ferguson",
+$ hvac enrich 0131M00008P --classifier keyword
+      "is_deprecated": false
+    "is_deprecated": false,
+    "data_availability": 1.0,
+$ hvac export
+wrote 4 rows → data/processed/matches.parquet
+columns: part, vendor, score, url, fetched_at
+$ hvac index
+ingested 1 parts → data/parts_index.sqlite
+0131M00008P	page=12	Cap	manual.pdf

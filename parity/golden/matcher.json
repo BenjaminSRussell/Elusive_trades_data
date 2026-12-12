@@ -1,0 +1,413 @@
+{
+  "0131M00008P": {
+    "part_number": "0131M00008P",
+    "timestamp": "<scrubbed>",
+    "matches": [
+      {
+        "api": "carrier",
+        "session": "20260101_000000",
+        "file": "part_P291.json",
+        "data": {
+          "api": "carrier",
+          "part_number": "P291-4053RS",
+          "status": "found",
+          "data": {
+            "full_description": "Run Capacitor 0131M00008P equivalent",
+            "cross_references": [
+              {
+                "manufacturer": "Goodman",
+                "part_number": "0131M00008P"
+              }
+            ],
+            "superseded_by": "P291-9999",
+            "url": "https://carrier.example/p291",
+            "score": "0.75"
+          }
+        }
+      },
+      {
+        "api": "goodman",
+        "session": "20260101_000000",
+        "file": "model_X.json",
+        "data": {
+          "api": "goodman",
+          "model_number": "ARUF37C14",
+          "data": {
+            "parts": [
+              {
+                "part_number": "0131m-00008p"
+              }
+            ]
+          },
+          "replaces": [
+            "OLD-1",
+            "OLD-2"
+          ]
+        }
+      },
+      {
+        "api": "goodman",
+        "session": "20260101_000000",
+        "file": "part_0131M00008P.json",
+        "data": {
+          "api": "goodman",
+          "part_number": "0131M00008P",
+          "status": "found",
+          "description": "Capacitor, Dual Run 40+5 MFD",
+          "data": {
+            "part_number": "0131M00008P",
+            "full_description": "Dual Run Capacitor 40+5 MFD 440V",
+            "notes": "Discontinued; replaced by CAP-440-4005",
+            "lifecycle": {
+              "introduced": "2015-01-01",
+              "discontinued": null,
+              "replacement": "B1340021S"
+            },
+            "cross_references": [
+              {
+                "manufacturer": "Carrier",
+                "part_number": "P291-4053RS"
+              },
+              {
+                "manufacturer": "Trane",
+                "part_number": "CAP050450440RU"
+              }
+            ],
+            "replaced_by": "B1340021S"
+          },
+          "fetched_at": "<scrubbed>"
+        }
+      }
+    ],
+    "cross_references": [
+      {
+        "manufacturer": "Goodman",
+        "part_number": "0131M00008P"
+      },
+      {
+        "manufacturer": "Carrier",
+        "part_number": "P291-4053RS"
+      },
+      {
+        "manufacturer": "Trane",
+        "part_number": "CAP050450440RU"
+      }
+    ],
+    "replacements": [
+      {
+        "type": "replaced_by",
+        "part_number": "P291-9999"
+      },
+      "OLD-1",
+      "OLD-2",
+      {
+        "type": "replaced_by",
+        "part_number": "B1340021S"
+      }
+    ],
+    "summary": {
+      "total_matches": 3,
+      "apis_with_data": [
+        "carrier",
+        "goodman"
+      ],
+      "has_replacement": true,
+      "is_deprecated": false
+    }
+  },
+  "0131m-00008p": {
+    "part_number": "0131m-00008p",
+    "timestamp": "<scrubbed>",
+    "matches": [
+      {
+        "api": "carrier",
+        "session": "20260101_000000",
+        "file": "part_P291.json",
+        "data": {
+          "api": "carrier",
+          "part_number": "P291-4053RS",
+          "status": "found",
+          "data": {
+            "full_description": "Run Capacitor 0131M00008P equivalent",
+            "cross_references": [
+              {
+                "manufacturer": "Goodman",
+                "part_number": "0131M00008P"
+              }
+            ],
+            "superseded_by": "P291-9999",
+            "url": "https://carrier.example/p291",
+            "score": "0.75"
+          }
+        }
+      },
+      {
+        "api": "goodman",
+        "session": "20260101_000000",
+        "file": "model_X.json",
+        "data": {
+          "api": "goodman",
+          "model_number": "ARUF37C14",
+          "data": {
+            "parts": [
+              {
+                "part_number": "0131m-00008p"
+              }
+            ]
+          },
+          "replaces": [
+            "OLD-1",
+            "OLD-2"
+          ]
+        }
+      },
+      {
+        "api": "goodman",
+        "session": "20260101_000000",
+        "file": "part_0131M00008P.json",
+        "data": {
+          "api": "goodman",
+          "part_number": "0131M00008P",
+          "status": "found",
+          "description": "Capacitor, Dual Run 40+5 MFD",
+          "data": {
+            "part_number": "0131M00008P",
+            "full_description": "Dual Run Capacitor 40+5 MFD 440V",
+            "notes": "Discontinued; replaced by CAP-440-4005",
+            "lifecycle": {
+              "introduced": "2015-01-01",
+              "discontinued": null,
+              "replacement": "B1340021S"
+            },
+            "cross_references": [
+              {
+                "manufacturer": "Carrier",
+                "part_number": "P291-4053RS"
+              },
+              {
+                "manufacturer": "Trane",
+                "part_number": "CAP050450440RU"
+              }
+            ],
+            "replaced_by": "B1340021S"
+          },
+          "fetched_at": "<scrubbed>"
+        }
+      }
+    ],
+    "cross_references": [
+      {
+        "manufacturer": "Goodman",
+        "part_number": "0131M00008P"
+      },
+      {
+        "manufacturer": "Carrier",
+        "part_number": "P291-4053RS"
+      },
+      {
+        "manufacturer": "Trane",
+        "part_number": "CAP050450440RU"
+      }
+    ],
+    "replacements": [
+      {
+        "type": "replaced_by",
+        "part_number": "P291-9999"
+      },
+      "OLD-1",
+      "OLD-2",
+      {
+        "type": "replaced_by",
+        "part_number": "B1340021S"
+      }
+    ],
+    "summary": {
+      "total_matches": 3,
+      "apis_with_data": [
+        "carrier",
+        "goodman"
+      ],
+      "has_replacement": true,
+      "is_deprecated": false
+    }
+  },
+  "P291-4053RS": {
+    "part_number": "P291-4053RS",
+    "timestamp": "<scrubbed>",
+    "matches": [
+      {
+        "api": "carrier",
+        "session": "20260101_000000",
+        "file": "part_P291.json",
+        "data": {
+          "api": "carrier",
+          "part_number": "P291-4053RS",
+          "status": "found",
+          "data": {
+            "full_description": "Run Capacitor 0131M00008P equivalent",
+            "cross_references": [
+              {
+                "manufacturer": "Goodman",
+                "part_number": "0131M00008P"
+              }
+            ],
+            "superseded_by": "P291-9999",
+            "url": "https://carrier.example/p291",
+            "score": "0.75"
+          }
+        }
+      },
+      {
+        "api": "goodman",
+        "session": "20260101_000000",
+        "file": "part_0131M00008P.json",
+        "data": {
+          "api": "goodman",
+          "part_number": "0131M00008P",
+          "status": "found",
+          "description": "Capacitor, Dual Run 40+5 MFD",
+          "data": {
+            "part_number": "0131M00008P",
+            "full_description": "Dual Run Capacitor 40+5 MFD 440V",
+            "notes": "Discontinued; replaced by CAP-440-4005",
+            "lifecycle": {
+              "introduced": "2015-01-01",
+              "discontinued": null,
+              "replacement": "B1340021S"
+            },
+            "cross_references": [
+              {
+                "manufacturer": "Carrier",
+                "part_number": "P291-4053RS"
+              },
+              {
+                "manufacturer": "Trane",
+                "part_number": "CAP050450440RU"
+              }
+            ],
+            "replaced_by": "B1340021S"
+          },
+          "fetched_at": "<scrubbed>"
+        }
+      }
+    ],
+    "cross_references": [
+      {
+        "manufacturer": "Goodman",
+        "part_number": "0131M00008P"
+      },
+      {
+        "manufacturer": "Carrier",
+        "part_number": "P291-4053RS"
+      },
+      {
+        "manufacturer": "Trane",
+        "part_number": "CAP050450440RU"
+      }
+    ],
+    "replacements": [
+      {
+        "type": "replaced_by",
+        "part_number": "P291-9999"
+      },
+      {
+        "type": "replaced_by",
+        "part_number": "B1340021S"
+      }
+    ],
+    "summary": {
+      "total_matches": 2,
+      "apis_with_data": [
+        "carrier",
+        "goodman"
+      ],
+      "has_replacement": true,
+      "is_deprecated": false
+    }
+  },
+  "ZZZ999": {
+    "part_number": "ZZZ999",
+    "timestamp": "<scrubbed>",
+    "matches": [
+      {
+        "api": "carrier",
+        "session": "20260101_000000",
+        "file": "other.json",
+        "data": {
+          "api": "carrier",
+          "part_number": "ZZZ999",
+          "status": "found",
+          "replacements": "AB",
+          "data": {
+            "replaces": []
+          }
+        }
+      }
+    ],
+    "cross_references": [],
+    "replacements": [
+      "A",
+      "B"
+    ],
+    "summary": {
+      "total_matches": 1,
+      "apis_with_data": [
+        "carrier"
+      ],
+      "has_replacement": true,
+      "is_deprecated": false
+    }
+  },
+  "ARUF37C14": {
+    "part_number": "ARUF37C14",
+    "timestamp": "<scrubbed>",
+    "matches": [
+      {
+        "api": "goodman",
+        "session": "20260101_000000",
+        "file": "model_X.json",
+        "data": {
+          "api": "goodman",
+          "model_number": "ARUF37C14",
+          "data": {
+            "parts": [
+              {
+                "part_number": "0131m-00008p"
+              }
+            ]
+          },
+          "replaces": [
+            "OLD-1",
+            "OLD-2"
+          ]
+        }
+      }
+    ],
+    "cross_references": [],
+    "replacements": [
+      "OLD-1",
+      "OLD-2"
+    ],
+    "summary": {
+      "total_matches": 1,
+      "apis_with_data": [
+        "goodman"
+      ],
+      "has_replacement": true,
+      "is_deprecated": false
+    }
+  },
+  "nothing-here": {
+    "part_number": "nothing-here",
+    "timestamp": "<scrubbed>",
+    "matches": [],
+    "cross_references": [],
+    "replacements": [],
+    "summary": {
+      "total_matches": 0,
+      "apis_with_data": [],
+      "has_replacement": false,
+      "is_deprecated": false
+    }
+  }
+}

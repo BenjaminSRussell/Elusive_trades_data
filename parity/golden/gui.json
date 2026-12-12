@@ -1,0 +1,34 @@
+{
+  "formatted_enriched": {
+    "text": "======================================================================\n  Search Results for: 0131M00008P\n======================================================================\n\nPHASE 1: API SEARCH RESULTS\n----------------------------------------------------------------------\n\n  GOODMAN:\n    Status: success\n    Description: Capacitor, Dual Run 40+5 MFD\n    Manufacturer: Goodman\n    Price: $24.99\n    In Stock: Yes\n    Specifications:\n      - voltage: 440V\n      - type: Dual Run Capacitor\n      - mfd: 40+5\n\n  CARRIER:\n    Status: success\n\n  JOHNSTONE:\n    Status: success\n\n  FERGUSON:\n    Status: success\n\n\n======================================================================\nPHASE 2: ENRICHED DATA\n----------------------------------------------------------------------\n\n  Part Status:\n    Deprecated: True\n    Has Replacement: True\n    Deprecation Confidence: 90.0%\n\n  Cross-References (3):\n    - Goodman: 0131M00008P\n    - Carrier: P291-4053RS\n    - Trane: CAP050450440RU\n\n  Replacements (4):\n    - P291-9999\n    - B1340021S\n\n  Confidence Scores:\n    data_availability: 75.0%\n    classification_confidence: 90.0%\n    relationship_confidence: 100.0%\n\n======================================================================\nDATA LOCATIONS\n----------------------------------------------------------------------\n  Raw API data: data/raw/\n  Processed data: data/processed/0131M00008P/\n",
+    "status": "Search complete for: 0131M00008P",
+    "has_current": true
+  },
+  "formatted_plain": {
+    "text": "======================================================================\n  Search Results for: NOPE-1\n======================================================================\n\nPHASE 1: API SEARCH RESULTS\n----------------------------------------------------------------------\n\n  GOODMAN:\n    Status: success\n\n  CARRIER:\n    Status: success\n\n  JOHNSTONE:\n    Status: success\n\n  FERGUSON:\n    Status: success\n\n\n======================================================================\nDATA LOCATIONS\n----------------------------------------------------------------------\n  Raw API data: data/raw/\n",
+    "status": "Search complete for: NOPE-1",
+    "has_current": true
+  },
+  "model": {
+    "text": "======================================================================\n  Search Results for: ARUF37C14\n======================================================================\n\nPHASE 1: API SEARCH RESULTS\n----------------------------------------------------------------------\n\n  GOODMAN:\n    Status: success\n    Description: Air Handler\n\n  CARRIER:\n    Status: success\n    Description: Furnace\n\n  JOHNSTONE:\n    Status: success\n\n  FERGUSON:\n    Status: success\n    Manufacturer: Goodman\n\n\n======================================================================\nDATA LOCATIONS\n----------------------------------------------------------------------\n  Raw API data: data/raw/\n",
+    "status": "Search complete for: ARUF37C14",
+    "has_current": true
+  },
+  "fts": {
+    "text": "FTS hits: 1\n(Select a hit line and press Ctrl+O to open PDF at page)\n\n1. 0131M00008P  page=12  Capacitor dual run  [manual.pdf]\n",
+    "status": "Search complete for: 0131M00008P",
+    "has_current": true
+  },
+  "fts_empty": {
+    "text": "FTS hits: 0\n(Select a hit line and press Ctrl+O to open PDF at page)\n\n",
+    "status": "Search complete for: zzz",
+    "has_current": true
+  },
+  "mock_banner_top": "\n*** MOCK DATA — not live vendor prices/stock ***\n\n",
+  "mock_banner_phase1": "",
+  "mock_banner_list": "\n*** MOCK DATA — not live vendor prices/stock ***\n\n",
+  "error": {
+    "text": "ERROR:\n\nboom",
+    "status": "Error occurred"
+  }
+}

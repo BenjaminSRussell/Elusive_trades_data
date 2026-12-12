@@ -1,0 +1,61 @@
+{
+  "ingested": 4,
+  "searches": {
+    "0131M00008P": [
+      {
+        "part_number": "0131M00008P",
+        "description": "Capacitor dual run",
+        "page_ref": 12,
+        "document": "manual.pdf",
+        "part_number_norm": "0131M00008P"
+      }
+    ],
+    "0131-m 00008p": [
+      {
+        "part_number": "0131M00008P",
+        "description": "Capacitor dual run",
+        "page_ref": 12,
+        "document": "manual.pdf",
+        "part_number_norm": "0131M00008P"
+      }
+    ],
+    "capacitor": [
+      {
+        "part_number": "0131M00008P",
+        "description": "Capacitor dual run",
+        "page_ref": 12,
+        "document": "manual.pdf",
+        "part_number_norm": "0131M00008P"
+      },
+      {
+        "part_number": "P291-4053RS",
+        "description": "Run capacitor oval",
+        "page_ref": null,
+        "document": "manual.pdf",
+        "part_number_norm": "P2914053RS"
+      }
+    ],
+    "B1340021": [
+      {
+        "part_number": "B1340021",
+        "description": "Blower Motor",
+        "page_ref": 7,
+        "document": "manual.pdf",
+        "part_number_norm": "B1340021"
+      }
+    ],
+    "qu\"ote": [],
+    "": [],
+    "  ": [],
+    "zzz": [],
+    "P291": [
+      {
+        "part_number": "P291-4053RS",
+        "description": "Run capacitor oval",
+        "page_ref": null,
+        "document": "manual.pdf",
+        "part_number_norm": "P2914053RS"
+      }
+    ]
+  }
+}

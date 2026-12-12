@@ -1,0 +1,18 @@
+{
+  "original_part": "0131M00008P",
+  "timestamp": "<scrubbed>",
+  "replacements": [
+    {
+      "type": "replaced_by",
+      "part_number": "P291-9999"
+    },
+    "OLD-1",
+    "OLD-2",
+    {
+      "type": "replaced_by",
+      "part_number": "B1340021S"
+    }
+  ],
+  "has_replacement": true,
+  "total_found": 4
+}
