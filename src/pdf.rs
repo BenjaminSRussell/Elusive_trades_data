@@ -18,6 +18,7 @@ pub fn extract_text_native(path: &Path) -> String {
 /// OCR via `pdftoppm` + `tesseract`; errors if the tools are missing.
 pub fn ocr_pdf(path: &Path, lang: &str) -> Result<String> {
     let tmp = tempdir()?;
+    let _cleanup = RemoveOnDrop(tmp.clone());
     let prefix = tmp.join("page");
     let st = Command::new("pdftoppm")
         .arg("-png")
@@ -46,8 +47,16 @@ pub fn ocr_pdf(path: &Path, lang: &str) -> Result<String> {
             _ => bail!("OCR requires poppler (pdftoppm) and tesseract on PATH"),
         }
     }
-    let _ = std::fs::remove_dir_all(&tmp);
     Ok(texts.join("\n").trim().to_string())
+}
+
+/// Removes the OCR scratch dir on every exit path, including the `bail!`s.
+struct RemoveOnDrop(std::path::PathBuf);
+
+impl Drop for RemoveOnDrop {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
 }
 
 fn tempdir() -> Result<std::path::PathBuf> {
