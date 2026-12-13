@@ -158,3 +158,36 @@ fn model_and_fts_searches() {
     assert_eq!(st.last_fts_hits.len(), 1);
     assert!(st.index_banner().contains("docs=1"));
 }
+
+/// Regression (review finding, Medium): opening a PDF must never go through a shell.
+/// On Windows the old fallback was `cmd /C start "" <path>`, so a filename with `&`
+/// or `|` ran a second command. Every candidate must pass the path as one argv element.
+#[test]
+fn open_pdf_never_uses_a_shell() {
+    for doc in [
+        r"C:\docs\manual&calc.pdf",
+        r"C:\docs\a|b^c>d.pdf",
+        "/tmp/x & touch pwned; y.pdf",
+    ] {
+        let cmds = viewer_commands(doc, 3);
+        assert!(!cmds.is_empty());
+        for c in &cmds {
+            let prog = c[0].to_ascii_lowercase();
+            for shell in ["cmd", "cmd.exe", "powershell", "pwsh", "sh", "bash"] {
+                assert_ne!(prog, shell, "viewer command invokes a shell: {c:?}");
+            }
+            assert_eq!(
+                c.iter()
+                    .filter(|a| a.contains("manual") || a.contains("a|b") || a.contains("pwned"))
+                    .count(),
+                1,
+                "path must be exactly one argv element: {c:?}"
+            );
+            assert_eq!(c.last().map(String::as_str), Some(doc), "{c:?}");
+        }
+    }
+    let last = viewer_commands("x.pdf", 1).pop().unwrap();
+    if cfg!(windows) {
+        assert_eq!(last, vec!["explorer.exe".to_string(), "x.pdf".to_string()]);
+    }
+}
