@@ -239,34 +239,7 @@ impl AppState {
             ));
             bail!("not found");
         }
-        let page = page_ref.unwrap_or(1);
-        let candidates: Vec<Vec<String>> = vec![
-            vec![
-                "evince".into(),
-                format!("--page-index={page}"),
-                document.into(),
-            ],
-            vec![
-                "okular".into(),
-                "-p".into(),
-                page.to_string(),
-                document.into(),
-            ],
-            if cfg!(windows) {
-                vec![
-                    "cmd".into(),
-                    "/C".into(),
-                    "start".into(),
-                    "".into(),
-                    document.into(),
-                ]
-            } else if cfg!(target_os = "macos") {
-                vec!["open".into(), document.into()]
-            } else {
-                vec!["xdg-open".into(), document.into()]
-            },
-        ];
-        for c in candidates {
+        for c in viewer_commands(document, page_ref.unwrap_or(1)) {
             if std::process::Command::new(&c[0])
                 .args(&c[1..])
                 .spawn()
@@ -277,6 +250,36 @@ impl AppState {
         }
         bail!("no viewer available")
     }
+}
+
+/// Viewer commands tried in order to open `document` (at `page` where supported).
+///
+/// No candidate goes through a shell: the path is always exactly one argv element,
+/// so metacharacters such as `&`, `|`, `^` or `>` in a filename cannot start a
+/// second command. On Windows the fallback is `explorer.exe <path>`, which opens
+/// the file with its associated viewer (it used to be `cmd /C start "" <path>`).
+pub fn viewer_commands(document: &str, page: i64) -> Vec<Vec<String>> {
+    let system: Vec<String> = if cfg!(windows) {
+        vec!["explorer.exe".into(), document.into()]
+    } else if cfg!(target_os = "macos") {
+        vec!["open".into(), document.into()]
+    } else {
+        vec!["xdg-open".into(), document.into()]
+    };
+    vec![
+        vec![
+            "evince".into(),
+            format!("--page-index={page}"),
+            document.into(),
+        ],
+        vec![
+            "okular".into(),
+            "-p".into(),
+            page.to_string(),
+            document.into(),
+        ],
+        system,
+    ]
 }
 
 pub fn index_banner_text(db: &Path) -> String {
