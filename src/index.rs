@@ -117,7 +117,8 @@ impl PartsIndex {
             return Ok(rows);
         }
         let safe = q.replace('"', "\"\"");
-        let fts = format!("\"{safe}\" OR \"{norm}\"");
+        let norm_safe = norm.replace('"', "\"\"");
+        let fts = format!("\"{safe}\" OR \"{norm_safe}\"");
         let res = (|| -> rusqlite::Result<Vec<Value>> {
             let mut st = self.conn.prepare(&format!(
                 "{sel}parts_fts f JOIN parts p ON p.id = f.rowid JOIN documents d ON d.id = p.document_id WHERE parts_fts MATCH ?1 LIMIT ?2"
