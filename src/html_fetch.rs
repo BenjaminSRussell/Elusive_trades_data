@@ -21,9 +21,10 @@ pub fn splash_script(name: &str) -> Option<&'static str> {
 }
 
 pub fn fetch_html(url: &str, timeout: f64, lua_script: Option<&str>) -> Result<Value> {
-    // Duration::from_secs_f64 panics on a negative, NaN or infinite value; refuse those as an error.
+    // Duration::from_secs_f64 panics on a negative, NaN, infinite or overflowing value (the Splash
+    // client adds 5 s); refuse those as an error.
     anyhow::ensure!(
-        timeout.is_finite() && timeout > 0.0,
+        timeout > 0.0 && Duration::try_from_secs_f64(timeout + 5.0).is_ok(),
         "timeout must be a positive number of seconds, got {timeout}"
     );
     if splash_enabled() {
