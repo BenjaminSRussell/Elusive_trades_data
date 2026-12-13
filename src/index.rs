@@ -125,7 +125,7 @@ impl PartsIndex {
             ))?;
             st.query_map(params![fts, limit as i64], map)?.collect()
         })();
-        Ok(res.unwrap_or_default())
+        Ok(res?)
     }
 
     /// Ingest `[{part_number|part, description?, page_ref|page?, page_text?}]`; returns count.
