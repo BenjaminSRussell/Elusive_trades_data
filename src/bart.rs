@@ -15,6 +15,8 @@ const HEADS: usize = 16;
 const LAYERS: usize = 12;
 const EOS: u32 = 2;
 const PAD: u32 = 1;
+/// BART's position-embedding limit.
+const MAX_LEN: usize = 1024;
 
 struct Attn {
     q: Linear,
@@ -269,10 +271,10 @@ impl Scorer for BartZeroShot {
             .map(|e| e.get_ids().len())
             .max()
             .unwrap()
-            .min(1024);
+            .min(MAX_LEN);
         let (mut ids, mut mask) = (vec![], vec![]);
         for e in &encs {
-            let mut i: Vec<u32> = e.get_ids().iter().copied().take(t).collect();
+            let mut i = truncate_first(e.get_ids(), &e.get_sequence_ids(), MAX_LEN);
             let mut m = vec![1u32; i.len()];
             i.resize(t, PAD);
             m.resize(t, 0);
@@ -290,5 +292,63 @@ impl Scorer for BartZeroShot {
             .collect();
         v.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
         Ok(v)
+    }
+}
+
+/// Cut an encoded `<s> text </s></s> hypothesis </s>` pair to `max` ids by trimming the end of the
+/// first sequence only (HF `truncation="only_first"`), so the separators and hypothesis survive.
+fn truncate_first(ids: &[u32], seq: &[Option<usize>], max: usize) -> Vec<u32> {
+    let excess = ids.len().saturating_sub(max);
+    let first: Vec<usize> = (0..seq.len()).filter(|&i| seq[i] == Some(0)).collect();
+    if excess == 0 || seq.len() != ids.len() || first.len() < excess {
+        return ids.iter().copied().take(max).collect();
+    }
+    let cut = first[first.len() - excess]..=first[first.len() - 1];
+    ids.iter()
+        .enumerate()
+        .filter(|(i, _)| !cut.contains(i))
+        .map(|(_, &id)| id)
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn truncation_keeps_the_hypothesis_and_separators() {
+        // <s> premise(2000) </s> </s> hypothesis(5) </s>, laid out like the HF tokenizer's pair encoding.
+        let (n_text, hyp) = (2000usize, [50u32, 51, 52, 53, 54]);
+        let mut ids = vec![0u32];
+        let mut seq = vec![None];
+        ids.extend((0..n_text).map(|i| 100 + i as u32));
+        seq.extend(std::iter::repeat_n(Some(0), n_text));
+        ids.extend([EOS, EOS]);
+        seq.extend([None, None]);
+        ids.extend(hyp);
+        seq.extend(std::iter::repeat_n(Some(1), hyp.len()));
+        ids.push(EOS);
+        seq.push(None);
+
+        let out = truncate_first(&ids, &seq, MAX_LEN);
+        assert_eq!(out.len(), MAX_LEN);
+        assert_eq!(out[0], 0, "<s> kept");
+        let tail = &out[MAX_LEN - 8..];
+        assert_eq!(
+            tail,
+            &[EOS, EOS, 50, 51, 52, 53, 54, EOS],
+            "separators + hypothesis kept"
+        );
+        assert_eq!(
+            out[MAX_LEN - 9],
+            100 + (MAX_LEN - 10) as u32,
+            "premise cut from its end"
+        );
+
+        // Short pairs are untouched.
+        assert_eq!(
+            truncate_first(&ids[..10], &seq[..10], MAX_LEN),
+            ids[..10].to_vec()
+        );
     }
 }
